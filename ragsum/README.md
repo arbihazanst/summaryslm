@@ -15,7 +15,7 @@ Setiap CSV aktual berisi 1.009 baris: total 4.036, bukan 4.000. `--limit` berlak
 
 Semua lewat DeepTalk API, `https://llms.deeptalk.id/v1`, dengan satu API key. Tidak perlu SSH.
 `--judge` wajib. Output default ke `ragsum/outputs/<judge>/`, jadi hasil kedua judge terpisah.
-Kedua judge memakai mode thinking bawaan server.
+`evaluate.py` memakai mode thinking bawaan server; `evaluate_nothink.py` mematikannya.
 
 ## Instalasi dan konfigurasi
 
@@ -49,6 +49,9 @@ python ragsum/evaluate.py --judge qwen4
 # Resume pekerjaan terputus dan ulangi metrik yang error
 python ragsum/evaluate.py --judge qwen4 --retry-errors
 
+# Tanpa thinking: opsi sama, output ke outputs/<judge>_nothink/
+python ragsum/evaluate_nothink.py --judge qwen4 --limit 3
+
 # File tertentu, mulai baris data 30, sebanyak 10 baris
 python ragsum/evaluate.py 'input.csv' --judge gemma4 --start 30 --limit 10
 
@@ -62,6 +65,29 @@ retry request embedding sinkron dapat membuat durasi aktual melampaui timeout me
 Tidak ada pemotongan teks input secara diam-diam. Error layanan/context length tercatat.
 Code, input, versi library, dan konfigurasi masuk fingerprint: perubahan menolak resume
 ke folder lama. `--limit`/`--start` boleh berubah untuk memperluas pilot menjadi run penuh.
+
+### Run panjang di server Linux (tmux)
+
+```bash
+bash ragsum/tmux.sh 300   # 300 baris pertama per file, kedua judge, tanpa thinking
+bash ragsum/tmux.sh all   # semua baris, melanjutkan hasil 300
+tmux attach -t ragsum_nothink
+```
+
+Persiapan AlmaLinux 8/9 (Python bawaannya di bawah 3.10), dari root generatesummary:
+
+```bash
+sudo dnf install -y tmux python3.11
+python3.11 -m venv ragsum/.venv
+ragsum/.venv/bin/python -m pip install -r ragsum/requirements.txt
+cp ragsum/.env.example ragsum/.env   # lalu isi DEEPTALK_API_KEY
+ragsum/.venv/bin/python ragsum/evaluate_nothink.py --judge qwen4 --check
+```
+
+Di AlmaLinux 10 pakai `python3` bawaan (3.12) sebagai pengganti `python3.11`.
+
+Perintah yang sama dipakai untuk resume;
+tutup dulu sesi lama dengan `tmux kill-session -t ragsum_nothink`.
 
 ## G-Eval dan tabel rekap
 
