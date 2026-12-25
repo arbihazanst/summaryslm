@@ -1,0 +1,9 @@
+ragas==0.4.3
+langchain-openai==0.1.25
+langchain-core==0.2.43
+openai==1.109.1
+pandas==2.3.3
+openpyxl==3.1.5
+python-dotenv==1.2.2
+datasets==4.0.0
+pyarrow==19.0.1
