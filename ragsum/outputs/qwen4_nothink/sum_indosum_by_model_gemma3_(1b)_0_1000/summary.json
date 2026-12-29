@@ -1,17 +1,17 @@
 {
   "selected_rows": 300,
-  "successful_rows": 297,
+  "successful_rows": 300,
   "metrics": {
     "answer_relevancy": {
-      "mean": 0.827565458228297,
-      "successful": 299,
-      "failed": 1,
+      "mean": 0.8276269353653789,
+      "successful": 300,
+      "failed": 0,
       "pending": 0
     },
     "faithfulness": {
-      "mean": 0.820323093476925,
-      "successful": 299,
-      "failed": 1,
+      "mean": 0.819493445070097,
+      "successful": 300,
+      "failed": 0,
       "pending": 0
     },
     "nv_context_relevance": {
@@ -21,9 +21,9 @@
       "pending": 0
     },
     "summary_score": {
-      "mean": 0.49828588898348825,
-      "successful": 299,
-      "failed": 1,
+      "mean": 0.49824881674603905,
+      "successful": 300,
+      "failed": 0,
       "pending": 0
     }
   },

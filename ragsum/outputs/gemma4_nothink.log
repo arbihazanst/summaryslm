@@ -8832,3 +8832,14 @@ PREFLIGHT OK: gemma4-31b; embeddinggemma-2 (768 dimensi)
 sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
 sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
 sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 299 sudah tersimpan
+INPUT sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+PREFLIGHT OK: gemma4-31b; embeddinggemma-2 (768 dimensi)
+sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 299 sudah tersimpan
+PROGRESS sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300/300 (row=9)
+sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+SELESAI: 1200 baris, 0 belum berhasil penuh

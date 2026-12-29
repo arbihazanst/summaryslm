@@ -7212,3 +7212,42 @@ INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, ev
 INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
 INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
 GAGAL: InternalServerError: Error code: 500 - {'error': {'message': "litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.\n\nLiteLLM: model group 'qwen4-35b' failed with the error above. No fallback was attempted.", 'type': 'internal_server_error', 'param': None, 'code': '500'}}
+INPUT sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+PREFLIGHT OK: qwen4-35b; embeddinggemma-2 (768 dimensi)
+sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 297 sudah tersimpan
+/home/rinaldi/experiments/summaryslm/ragsum/.venv/lib/python3.11/site-packages/langchain_openai/chat_models/base.py:360: UserWarning: Unexpected type for token usage: <class 'NoneType'>
+  warnings.warn(f"Unexpected type for token usage: {type(new_usage)}")
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 298/300 (row=116)
+ERROR sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv row=242 summary_score: OutputParserException: Invalid json output: {"keyphrases": ["Joko Widodo", "Pancasila", "Islam", "Hizbut Tahrir Indonesia", "HTI", "Jokowi", "Unit Kerja Presiden Pembinaan Ideologi Pancasila", "UKP-PIP", "Ma\'ruf Amin", "Rabu (7/6)", "Kompleks Istana Kepresidenan, Jakarta", "Majelis Ulama Indonesia", "MUI", "Ketuhanan Yang Maha Esa", "UUD", "Allah SWT", "Megawati Soekarnoputri", "Try Sutrisno", "M. Mahfud", "Syafi\'i Ma\'arif", "Said Aqil Siradj", "Andreas Anangguru Yewangoe", "Wisnu Bawa Tenaya", "Sudhamek", "Yudi Latif", "Indonesia"]}
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 299/300 (row=242)
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300/300 (row=74)
+sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+SELESAI: 1200 baris, 1 belum berhasil penuh
+INPUT sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+PREFLIGHT OK: qwen4-35b; embeddinggemma-2 (768 dimensi)
+sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 299 sudah tersimpan
+ERROR sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv row=242 summary_score: OutputParserException: Invalid json output: {"keyphrases": ["Joko Widodo", "Pancasila", "Islam", "Hizbut Tahrir Indonesia", "HTI", "Jokowi", "Unit Kerja Presiden Pembinaan Ideologi Pancasila", "UKP-PIP", "Ma\'ruf Amin", "Rabu (7/6)", "Kompleks Istana Kepresidenan, Jakarta", "Majelis Ulama Indonesia", "MUI", "Ketuhanan Yang Maha Esa", "UUD", "Allah SWT", "Megawati Soekarnoputri", "Try Sutrisno", "M. Mahfud", "Syafi\'i Ma\'arif", "Said Aqil Siradj", "Andreas Anangguru Yewangoe", "Wisnu Bawa Tenaya", "Sudhamek", "Yudi Latif", "Indonesia"]}
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300/300 (row=242)
+sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+SELESAI: 1200 baris, 1 belum berhasil penuh
+INPUT sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..299
+PREFLIGHT OK: qwen4-35b; embeddinggemma-2 (768 dimensi)
+sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 299 sudah tersimpan
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300/300 (row=242)
+sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 300 baris dipilih, 300 sudah tersimpan
+SELESAI: 1200 baris, 0 belum berhasil penuh

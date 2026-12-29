@@ -2398,3 +2398,4 @@
 {"row_index": 299, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 2.297, "finished_at": "2026-12-28T17:50:44.101640+00:00"}
 {"row_index": 298, "metric": "summary_score", "score": 0.5671129419842361, "status": "ok", "error": "", "seconds": 17.361, "finished_at": "2026-12-28T17:50:56.441665+00:00"}
 {"row_index": 299, "metric": "summary_score", "score": 0.515172605790679, "status": "ok", "error": "", "seconds": 18.314, "finished_at": "2026-12-28T17:51:02.417369+00:00"}
+{"row_index": 9, "metric": "faithfulness", "score": 1.0, "status": "ok", "error": "", "seconds": 33.092, "finished_at": "2026-12-29T14:22:55.403699+00:00"}
