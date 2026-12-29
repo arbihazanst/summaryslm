@@ -68,6 +68,8 @@ def main():
         parser.error('limit/workers/timeout harus positif')
 
     from dotenv import load_dotenv
+    if not os.getenv('DEEPTALK_API_KEY'):  # an empty export would hide the key in .env
+        os.environ.pop('DEEPTALK_API_KEY', None)
     load_dotenv(app.HERE / '.env', override=False)
     api_key = os.getenv('DEEPTALK_API_KEY')
     if not api_key:

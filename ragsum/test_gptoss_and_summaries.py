@@ -143,6 +143,17 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn('berubah', self.run_script('evaluate_gptoss', path, '--output-dir', out,
                                                  '--reasoning-effort', 'medium').stderr)
 
+    def test_empty_exported_key_does_not_hide_env_file(self):
+        path = self.write_input()
+        code = ('import os, sys, dotenv\n'
+                'dotenv.load_dotenv = lambda *a, **k: os.environ.setdefault("DEEPTALK_API_KEY", "from-file")\n'
+                'import {0} as s; sys.argv[0] = "x"; sys.exit(s.main())')
+        env = {**os.environ, 'DEEPTALK_API_KEY': '', 'DEEPTALK_BASE_URL': 'http://127.0.0.1:9/v1', 'NO_PROXY': '127.0.0.1'}
+        for script, args in (('evaluate_gptoss', [str(path), '--check']), ('summarize', ['--model', 'qwen4', '--limit', '1'])):
+            result = subprocess.run([sys.executable, '-c', code.format(script), *args], cwd=HERE, env=env,
+                                    stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+            self.assertIn('API: http://127.0.0.1:9', result.stdout, result.stderr)  # got past the key prompt
+
     def test_no_thinking_judge_refuses_its_own_summaries(self):
         path = self.write_input(summarizer_model='qwen4-35b')
         result = self.run_script('evaluate_nothink', path, '--judge', 'qwen4', '--output-dir', self.folder / 'out')

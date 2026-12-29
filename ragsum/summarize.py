@@ -151,6 +151,8 @@ def main():
     if min(args.workers, args.timeout, args.max_tokens, 1 if args.limit is None else args.limit) < 1:
         parser.error('limit/workers/timeout/max-tokens harus positif')
     from dotenv import load_dotenv
+    if not os.getenv('DEEPTALK_API_KEY'):  # an empty export would hide the key in .env
+        os.environ.pop('DEEPTALK_API_KEY', None)
     load_dotenv(app.HERE / '.env', override=False)
     jobs = []
     for dataset in [args.dataset] if args.dataset else original.DATASETS:

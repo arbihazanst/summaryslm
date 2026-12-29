@@ -58,6 +58,8 @@ def parse_json(text, **kwargs):
 
 
 def main():
+    if not os.getenv('DEEPTALK_API_KEY'):  # an empty export would hide the key in .env
+        os.environ.pop('DEEPTALK_API_KEY', None)
     app.arguments, app.digest = arguments, digest
     app.check_connection, app.make_metrics = at_api_url(app.check_connection), at_api_url(app.make_metrics)
     json_parser.parse_json_markdown = parse_json  # looked up here by the parser RAGAS uses
