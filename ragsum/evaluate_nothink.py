@@ -1,6 +1,7 @@
 """RAGAS evaluation with judge thinking disabled. Same options as evaluate.py."""
 from functools import partialmethod
 import json
+import os
 import re
 import sys
 
@@ -35,6 +36,15 @@ def digest(metadata):
     return base_digest(metadata)
 
 
+def at_api_url(function):
+    """Connect to DEEPTALK_BASE_URL if it is set. run.json keeps the public address, so saved runs still resume."""
+    def call(config, api_key):
+        url = os.getenv('DEEPTALK_BASE_URL') or config['base_url']
+        print(f'API: {url}', flush=True)
+        return function({**config, 'base_url': url}, api_key)
+    return call
+
+
 def parse_json(text, **kwargs):
     """Parse judge output; only if it is invalid, read the illegal escape \\' (Ma\\'ruf) as a plain apostrophe."""
     try:
@@ -49,6 +59,7 @@ def parse_json(text, **kwargs):
 
 def main():
     app.arguments, app.digest = arguments, digest
+    app.check_connection, app.make_metrics = at_api_url(app.check_connection), at_api_url(app.make_metrics)
     json_parser.parse_json_markdown = parse_json  # looked up here by the parser RAGAS uses
     for client in (Completions, AsyncCompletions):  # preflight is sync, RAGAS is async
         client.create = partialmethod(client.create, extra_body=EXTRA)

@@ -42,7 +42,7 @@ class FakeServer(ThreadingHTTPServer):
 
     def __init__(self):
         super().__init__(('127.0.0.1', 0), Handler)
-        self.requests, self.leak, self.finish = [], False, 'stop'
+        self.requests, self.embeddings, self.leak, self.finish = [], 0, False, 'stop'
         threading.Thread(target=self.serve_forever, daemon=True).start()
 
     @property
@@ -72,6 +72,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         body = json.loads(raw)
         if self.path.endswith('/embeddings'):
+            self.server.embeddings += 1
             n = len(body['input']) if isinstance(body['input'], list) else 1
             return self.reply(dict(object='list', model='e', usage=dict(prompt_tokens=1, total_tokens=1),
                                    data=[dict(object='embedding', index=i, embedding=[1.0, 0.5]) for i in range(n)]))
@@ -98,10 +99,11 @@ class EndToEndTests(unittest.TestCase):
         self.addCleanup(self.server.shutdown)
 
     def run_script(self, script, *args):
-        code = (f'import sys, evaluate as a; a.BASE_URL = {self.server.url!r}; import {script} as s\n'
+        code = (f'import sys; import {script} as s\n'
                 f'from pathlib import Path\nif hasattr(s, "SUMMARIES"): s.SUMMARIES = Path({str(self.folder)!r})\n'
                 f'sys.argv[0] = "x"; sys.exit(s.main())')
-        env = {**os.environ, 'DEEPTALK_API_KEY': 'x', 'NO_PROXY': '127.0.0.1', 'no_proxy': '127.0.0.1'}
+        env = {**os.environ, 'DEEPTALK_API_KEY': 'x', 'DEEPTALK_BASE_URL': self.server.url,
+               'NO_PROXY': '127.0.0.1', 'no_proxy': '127.0.0.1'}
         return subprocess.run([sys.executable, '-c', code, *map(str, args)], cwd=HERE, env=env,
                               capture_output=True, text=True, timeout=120)
 
@@ -130,6 +132,8 @@ class EndToEndTests(unittest.TestCase):
         config = json.loads((out / 'input' / 'run.json').read_text(encoding='utf-8'))['config']
         self.assertEqual(config['llm_model'], 'gpt-oss-120b-exl3')
         self.assertEqual(config['timeout'], 900)
+        self.assertEqual(config['base_url'], app.BASE_URL)  # the address used must not block a resume
+        self.assertGreater(self.server.embeddings, 0)
         self.assertIn('2.6bpw', config['judge_setup']['quantization'])
         self.assertTrue(all(r['chat_template_kwargs'] == {'reasoning_effort': 'low'} for r in self.server.requests))
         # A different effort must not be mixed into the same folder.

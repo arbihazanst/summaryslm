@@ -75,8 +75,8 @@ def main():
     # Must be set before deepeval is imported; the request timeout below replaces its own short one.
     os.environ.update(DEEPEVAL_TELEMETRY_OPT_OUT='YES', DEEPEVAL_DISABLE_DOTENV='1', DEEPEVAL_DISABLE_TIMEOUTS='1')
     from deepeval.models import LocalModel
-    model = LocalModel(model=app.JUDGES[args.judge], base_url=app.BASE_URL, api_key=api_key, temperature=0,
-                       timeout=args.timeout, generation_kwargs={'max_tokens': MAX_TOKENS})
+    model = LocalModel(model=app.JUDGES[args.judge], base_url=os.getenv('DEEPTALK_BASE_URL') or app.BASE_URL,
+                       api_key=api_key, temperature=0, timeout=args.timeout, generation_kwargs={'max_tokens': MAX_TOKENS})
     failed = 0
     for path in args.inputs or app.DEFAULT_INPUTS:
         columns, rows = app.load_rows(path)

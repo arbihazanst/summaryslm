@@ -14,6 +14,8 @@ Setiap CSV aktual berisi 1.009 baris: total 4.036, bukan 4.000. `--limit` berlak
 | Embedding | - | `embeddinggemma-2` |
 
 Semua lewat DeepTalk API, `https://llms.deeptalk.id/v1`, dengan satu API key. Tidak perlu SSH.
+Di server sendiri, `DEEPTALK_BASE_URL=http://127.0.0.1:4546/v1` di `ragsum/.env` mengganti alamat itu untuk semua script
+kecuali `evaluate.py` langsung. `run.json` tetap mencatat alamat publik, jadi hasil lama bisa dilanjutkan.
 `--judge` wajib. Output default ke `ragsum/outputs/<judge>/`, jadi hasil kedua judge terpisah.
 `evaluate.py` memakai mode thinking bawaan server; `evaluate_nothink.py` mematikannya.
 

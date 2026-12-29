@@ -110,7 +110,9 @@ def write_csv(path, rows, records, config):
 async def run(args, jobs, api_key):
     from openai import AsyncOpenAI
     failed = 0
-    async with AsyncOpenAI(base_url=app.BASE_URL, api_key=api_key, timeout=args.timeout, max_retries=2) as client:
+    url = os.getenv('DEEPTALK_BASE_URL') or app.BASE_URL  # run.json keeps the public address
+    print(f'API: {url}', flush=True)
+    async with AsyncOpenAI(base_url=url, api_key=api_key, timeout=args.timeout, max_retries=2) as client:
         model = app.JUDGES[args.model]
         ids = [m.id for m in (await client.models.list()).data]
         if model not in ids:
