@@ -1,7 +1,10 @@
 """RAGAS evaluation with judge thinking disabled. Same options as evaluate.py."""
 from functools import partialmethod
+import json
+import re
 import sys
 
+from langchain_core.output_parsers import json as json_parser
 from openai.resources.chat.completions import AsyncCompletions, Completions
 
 # Kept outside evaluate.py: its hash is in every fingerprint, so editing it blocks resuming the thinking runs.
@@ -9,6 +12,7 @@ import evaluate as app
 
 EXTRA = {'chat_template_kwargs': {'enable_thinking': False}}
 base_arguments, base_digest = app.arguments, app.digest
+base_parse = json_parser.parse_json_markdown
 
 
 def arguments():
@@ -24,8 +28,21 @@ def digest(metadata):
     return base_digest(metadata)
 
 
+def parse_json(text, **kwargs):
+    """Parse judge output; only if it is invalid, read the illegal escape \\' (Ma\\'ruf) as a plain apostrophe."""
+    try:
+        return base_parse(text, **kwargs)
+    except json.JSONDecodeError:
+        # Consume escapes in pairs so that \\\\' (escaped backslash, then apostrophe) stays as it is.
+        fixed = re.sub(r'\\(.)', lambda m: "'" if m[1] == "'" else m[0], text, flags=re.DOTALL)
+        if fixed == text:
+            raise
+        return base_parse(fixed, **kwargs)
+
+
 def main():
     app.arguments, app.digest = arguments, digest
+    json_parser.parse_json_markdown = parse_json  # looked up here by the parser RAGAS uses
     for client in (Completions, AsyncCompletions):  # preflight is sync, RAGAS is async
         client.create = partialmethod(client.create, extra_body=EXTRA)
     return app.main()
