@@ -1,0 +1,32 @@
+{
+  "fingerprint": "d0463692b3e9ba6f5d4cc8039fe79266f9b3706edfbd08501eb5793bf178d24a",
+  "config": {
+    "protocol": "notebook_mapping_v1",
+    "ragas_version": "0.4.3",
+    "base_url": "https://llms.deeptalk.id/v1",
+    "llm_model": "gemma4-31b",
+    "embedding_model": "embeddinggemma-2",
+    "timeout": 300,
+    "max_tokens": 10240,
+    "workers": 2,
+    "temperature": 0,
+    "answer_relevancy_strictness": 3,
+    "summary_length_penalty": true,
+    "summary_coeff": 0.5,
+    "context_relevance_temperature": 0.1,
+    "dependencies": {
+      "langchain-openai": "0.1.25",
+      "langchain-core": "0.2.43",
+      "openai": "1.109.1"
+    },
+    "judge_request_extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "input_sha256": "0a2f800303c59122799c8400e2eb5e7a74ee8b7a345f733b1807abd379cf7ca1",
+  "input_path": "/home/rinaldi/experiments/summaryslm/sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv",
+  "total_rows": 1009,
+  "code_sha256": "b2630914dfe9957e6f941e3a7b45385d8f0a3e069450bbb6a4a082af7724a712"
+}

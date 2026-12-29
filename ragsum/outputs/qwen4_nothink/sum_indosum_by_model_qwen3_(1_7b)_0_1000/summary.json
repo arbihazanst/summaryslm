@@ -1,0 +1,32 @@
+{
+  "selected_rows": 300,
+  "successful_rows": 300,
+  "metrics": {
+    "answer_relevancy": {
+      "mean": 0.8419317353407345,
+      "successful": 300,
+      "failed": 0,
+      "pending": 0
+    },
+    "faithfulness": {
+      "mean": 0.8453314531092662,
+      "successful": 300,
+      "failed": 0,
+      "pending": 0
+    },
+    "nv_context_relevance": {
+      "mean": 0.9966666666666667,
+      "successful": 300,
+      "failed": 0,
+      "pending": 0
+    },
+    "summary_score": {
+      "mean": 0.5507543897227876,
+      "successful": 300,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "llm_model": "qwen4-35b",
+  "embedding_model": "embeddinggemma-2"
+}
