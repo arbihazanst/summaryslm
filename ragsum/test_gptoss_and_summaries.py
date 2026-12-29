@@ -128,6 +128,9 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(scores['faithfulness'], 1.0)
             self.assertEqual(scores['nv_context_relevance'], 0.5)  # the 2 in the reasoning must not count
             self.assertEqual(len(scores), 4)
+            self.assertIn('WAKTU', result.stdout)
+            self.assertIn('KECEPATAN', result.stdout)
+            self.assertEqual(len(self.server.requests), 11 * (1 + leak))  # preflight + 10 calls per row
             self.assertEqual('bocor ke jawaban: 0' in result.stdout, not leak)
         config = json.loads((out / 'input' / 'run.json').read_text(encoding='utf-8'))['config']
         self.assertEqual(config['llm_model'], 'gpt-oss-120b-exl3')

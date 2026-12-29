@@ -105,6 +105,8 @@ ragsum/.venv/bin/python ragsum/compare_judges.py --limit 300                    
 ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --retry-errors                # semua baris, setelah hasil 300 bagus
 ```
 
+- `WAKTU` menunjukkan kecepatan per baris, `KECEPATAN` kecepatan server. Satu baris butuh sekitar 10 panggilan model.
+  `--workers` mengubah jumlah baris bersamaan tetapi masuk fingerprint, jadi pilih sebelum run panjang.
 - Baris `REASONING:` di akhir run menunjukkan apakah reasoning dipisah server dari jawaban. Reasoning yang bocor ke
   jawaban dibuang; tanpa ini context relevance bisa mengambil angka dari reasoning. Tanpa jawaban final = error, bukan skor.
 - Kuantisasi, backend, dan gateway di `run.json` (`judge_setup`) berasal dari pemilik server, tidak diperiksa lewat API.
