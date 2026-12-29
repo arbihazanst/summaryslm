@@ -141,7 +141,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', choices=app.JUDGES, required=True, help='Model peringkas')
     parser.add_argument('--dataset', choices=original.DATASETS, help='Default: keduanya')
-    parser.add_argument('--prompt', choices=PROMPTS, help='Default: keduanya')
+    parser.add_argument('--prompt', choices=PROMPTS,
+                        help='Default: abstraktif untuk Liputan6, ekstraktif untuk IndoSum')
     parser.add_argument('--limit', type=int, help='N artikel pertama per file; default semua')
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--timeout', type=int, default=300, help='Batas detik per request')
@@ -161,15 +162,15 @@ def main():
         for path in app.DEFAULT_INPUTS:
             if dataset in path.name and [r['paragraphs'] for r in app.load_rows(path)[1]] != [r['paragraphs'] for r in rows]:
                 raise ValueError(f'Artikel {source.name} berbeda dari {path.name}')
-        for style in [args.prompt] if args.prompt else PROMPTS:
-            stem = f'sum_{dataset}_by_model_{app.JUDGES[args.model].replace("-", "_")}_{style}'
-            config = dict(summarizer_model=app.JUDGES[args.model], base_url=app.BASE_URL, prompt_style=style,
-                          prompt=PROMPTS[style], system_prompt=original.make_messages('')[0]['content'],
-                          temperature=0, max_tokens=args.max_tokens, request_extra=EXTRA, source_file=source.name,
-                          source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(), total_rows=len(rows),
-                          openai_version=importlib.metadata.version('openai'))
-            jobs.append((stem, config, rows))
-            print(f'INPUT {stem}: {len(rows)} artikel, sama dengan ringkasan yang sudah ada', flush=True)
+        style = args.prompt or original.DATASETS[dataset]['task']
+        stem = f'sum_{dataset}_by_model_{app.JUDGES[args.model].replace("-", "_")}_{style}'
+        config = dict(summarizer_model=app.JUDGES[args.model], base_url=app.BASE_URL, prompt_style=style,
+                      prompt=PROMPTS[style], system_prompt=original.make_messages('')[0]['content'],
+                      temperature=0, max_tokens=args.max_tokens, request_extra=EXTRA, source_file=source.name,
+                      source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(), total_rows=len(rows),
+                      openai_version=importlib.metadata.version('openai'))
+        jobs.append((stem, config, rows))
+        print(f'INPUT {stem}: {len(rows)} artikel, sama dengan ringkasan yang sudah ada', flush=True)
     if args.dry_run:
         print('DRY RUN OK; tanpa API dan tanpa output baru.', flush=True)
         return 0

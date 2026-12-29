@@ -178,6 +178,11 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual([r['paragraphs'] for r in rows], [r['paragraphs'] for r in app.load_rows(app.DEFAULT_INPUTS[0])[1]])
         self.assertTrue(is_self('gemma4-31b', Path('renamed.csv'), rows))
 
+    def test_default_prompt_matches_the_dataset(self):
+        result = self.run_script('summarize', '--model', 'qwen4', '--dry-run')
+        names = [line.split()[1].rstrip(':') for line in result.stdout.splitlines() if line.startswith('INPUT')]
+        self.assertEqual(names, ['sum_liputan6_by_model_qwen4_35b_abstraktif', 'sum_indosum_by_model_qwen4_35b_ekstraktif'])
+
     def test_truncated_summaries_are_errors_and_stop_the_run(self):
         self.server.finish = 'length'
         result = self.run_script('summarize', '--model', 'qwen4', '--dataset', 'liputan6', '--prompt', 'ekstraktif')

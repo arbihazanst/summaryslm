@@ -116,18 +116,20 @@ ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --retry-errors                
 
 ## Ringkasan baru dari Qwen4 35B dan Gemma4 31B
 
-`summarize.py` meringkas 1.009 artikel yang sama per dataset, dengan prompt abstraktif dan ekstraktif pada kedua dataset
-(4 file per model). Prompt diambil dari `run_summarization_models.py`; thinking dimatikan, temperature 0.
+`summarize.py` meringkas 1.009 artikel yang sama per dataset: Liputan6 dengan prompt abstraktif dan IndoSum dengan prompt
+ekstraktif, seperti ringkasan yang sudah ada (2 file per model). `--prompt` memilih prompt lain. Prompt diambil dari
+`run_summarization_models.py`; thinking dimatikan, temperature 0.
 
 ```bash
-ragsum/.venv/bin/python ragsum/summarize.py --model gemma4 --limit 3   # pilot, 12 ringkasan
+ragsum/.venv/bin/python ragsum/summarize.py --model gemma4 --limit 3   # pilot, 6 ringkasan
 ragsum/.venv/bin/python ragsum/summarize.py --model gemma4             # semua; perintah sama untuk resume
 ragsum/.venv/bin/python ragsum/summarize.py --model qwen4
 
-# Nilai ringkasan baru: GPT-OSS untuk semua, Qwen4 dan Gemma4 saling menilai
-ragsum/.venv/bin/python ragsum/evaluate_gptoss.py ragsum/summaries/*.csv --limit 300 --retry-errors
-ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/*gemma4*.csv --judge qwen4 --limit 300 --retry-errors
-ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/*qwen4*.csv --judge gemma4 --limit 300 --retry-errors
+# Nilai semua ringkasan baru: GPT-OSS untuk semua, Qwen4 dan Gemma4 saling menilai
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py ragsum/summaries/{sum_liputan6_*_abstraktif,sum_indosum_*_ekstraktif}.csv --retry-errors
+ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/{sum_liputan6_*gemma4*_abstraktif,sum_indosum_*gemma4*_ekstraktif}.csv --judge qwen4 --retry-errors
+ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/{sum_liputan6_*qwen4*_abstraktif,sum_indosum_*qwen4*_ekstraktif}.csv --judge gemma4 --retry-errors
+ragsum/.venv/bin/python ragsum/compare_judges.py
 ```
 
 - Hasil di `summaries/<nama>.csv`, dengan setting lengkap di `summaries/<nama>/run.json`. CSV baru ditulis setelah semua
