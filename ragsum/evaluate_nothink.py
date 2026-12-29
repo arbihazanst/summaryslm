@@ -9,14 +9,21 @@ from openai.resources.chat.completions import AsyncCompletions, Completions
 
 # Kept outside evaluate.py: its hash is in every fingerprint, so editing it blocks resuming the thinking runs.
 import evaluate as app
+from self_judge import refuse_self_judging
 
 EXTRA = {'chat_template_kwargs': {'enable_thinking': False}}
 base_arguments, base_digest = app.arguments, app.digest
 base_parse = json_parser.parse_json_markdown
 
 
+def check_inputs(args):
+    for path in args.inputs:
+        refuse_self_judging(app.JUDGES[args.judge], path, app.load_rows(path)[1])
+
+
 def arguments():
     args = base_arguments()
+    check_inputs(args)
     if args.output_dir == app.HERE / 'outputs' / args.judge:
         args.output_dir = args.output_dir.with_name(args.judge + '_nothink')
     return args

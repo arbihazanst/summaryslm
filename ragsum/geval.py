@@ -12,6 +12,7 @@ import sys
 import time
 
 import evaluate as app
+from self_judge import refuse_self_judging
 
 app.METRICS = ('geval_sum',)  # reuse evaluate.py's checkpoint and export for this one metric
 THRESHOLD = 0.5
@@ -79,6 +80,7 @@ def main():
     failed = 0
     for path in args.inputs or app.DEFAULT_INPUTS:
         columns, rows = app.load_rows(path)
+        refuse_self_judging(app.JUDGES[args.judge], path, rows)
         selected = list(range(len(rows)))[:args.limit]
         folder = app.HERE / 'outputs' / f'geval_{args.judge}' / path.stem.replace('_ragas(gpt4.1)', '')
         folder.mkdir(parents=True, exist_ok=True)
