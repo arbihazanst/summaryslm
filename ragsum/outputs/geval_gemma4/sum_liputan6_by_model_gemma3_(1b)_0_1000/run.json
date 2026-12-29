@@ -1,0 +1,10 @@
+{
+  "llm_model": "gemma4-31b",
+  "embedding_model": null,
+  "base_url": "https://llms.deeptalk.id/v1",
+  "threshold": 0.5,
+  "max_tokens": 10240,
+  "temperature": 0,
+  "deepeval_version": "4.3.7",
+  "input_sha256": "420e0a53a897ca30a31ffd6b6ba21b62bc55d71c43dd8c3d32a80cdf140bfa34"
+}

@@ -1,0 +1,27 @@
+{
+  "fingerprint": "8b6f2a0dd539c20ce87da646dc913f732eeb81cc29d67f4d0e2fa7868172a134",
+  "config": {
+    "protocol": "notebook_mapping_v1",
+    "ragas_version": "0.4.3",
+    "base_url": "https://llms.deeptalk.id/v1",
+    "llm_model": "gemma4-31b",
+    "embedding_model": "embeddinggemma-2",
+    "timeout": 300,
+    "max_tokens": 10240,
+    "workers": 2,
+    "temperature": 0,
+    "answer_relevancy_strictness": 3,
+    "summary_length_penalty": true,
+    "summary_coeff": 0.5,
+    "context_relevance_temperature": 0.1,
+    "dependencies": {
+      "langchain-openai": "0.1.25",
+      "langchain-core": "0.2.43",
+      "openai": "1.109.1"
+    }
+  },
+  "input_sha256": "a226d84fb5b72ad427254dc8a49c8bd3cdb7e04d3acf07dcc544fa379d232605",
+  "input_path": "D:\\Tugas-Tugas\\TENSAI\\Experiment\\generatesummary\\sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv",
+  "total_rows": 1009,
+  "code_sha256": "fbf613dfbaf268c311a0c16d0840fd9b97ee90d594f3ceaf6eb735cb58f6530b"
+}

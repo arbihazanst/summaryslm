@@ -1,0 +1,13 @@
+﻿evaluator,dataset,summarizer,sample,answer_relevancy,faithfulness,nv_context_relevance,summary_score,ragsum_f1,seconds_per_row
+Qwen4 35B,IndoSum,Gemma3 1B,297,0.8274,0.8203,0.9949,0.4997,0.8992,47.4047
+Gemma4 31B,IndoSum,Gemma3 1B,297,0.8398,0.8523,0.9891,0.5282,0.9156,86.3222
+GPT-4.1 (lama),IndoSum,Gemma3 1B,297,,0.8423,0.9815,0.5358,0.9066,
+Qwen4 35B,IndoSum,Qwen3 1.7B,300,0.8419,0.8453,0.9967,0.5508,0.9148,47.4196
+Gemma4 31B,IndoSum,Qwen3 1.7B,300,0.8405,0.8719,0.9983,0.5871,0.9308,84.8134
+GPT-4.1 (lama),IndoSum,Qwen3 1.7B,300,,0.8727,1.0,0.5882,0.932,
+Qwen4 35B,Liputan6,Gemma3 1B,299,0.8373,0.7824,0.9933,0.4537,0.8753,36.2215
+Gemma4 31B,Liputan6,Gemma3 1B,299,0.8397,0.8321,0.9933,0.5018,0.9056,75.5565
+GPT-4.1 (lama),Liputan6,Gemma3 1B,299,,0.8058,0.9808,0.4747,0.8847,
+Qwen4 35B,Liputan6,Qwen3 1.7B,300,0.8432,0.8356,0.9983,0.5011,0.9098,29.8853
+Gemma4 31B,Liputan6,Qwen3 1.7B,300,0.8487,0.88,1.0,0.5507,0.9362,70.5048
+GPT-4.1 (lama),Liputan6,Qwen3 1.7B,300,,0.8819,0.9933,0.5194,0.9343,

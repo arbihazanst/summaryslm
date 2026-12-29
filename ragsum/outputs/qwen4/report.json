@@ -1,0 +1,130 @@
+{
+  "sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv": {
+    "selected_rows": 10,
+    "successful_rows": 10,
+    "metrics": {
+      "answer_relevancy": {
+        "mean": 0.8426679395129171,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "faithfulness": {
+        "mean": 0.8636237373737373,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "nv_context_relevance": {
+        "mean": 1.0,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "summary_score": {
+        "mean": 0.48434643671883204,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "llm_model": "qwen4-35b",
+    "embedding_model": "embeddinggemma-2"
+  },
+  "sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv": {
+    "selected_rows": 10,
+    "successful_rows": 10,
+    "metrics": {
+      "answer_relevancy": {
+        "mean": 0.8567446073330963,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "faithfulness": {
+        "mean": 0.8398376623376624,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "nv_context_relevance": {
+        "mean": 1.0,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "summary_score": {
+        "mean": 0.55377914594957,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "llm_model": "qwen4-35b",
+    "embedding_model": "embeddinggemma-2"
+  },
+  "sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv": {
+    "selected_rows": 10,
+    "successful_rows": 10,
+    "metrics": {
+      "answer_relevancy": {
+        "mean": 0.841242400727222,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "faithfulness": {
+        "mean": 0.8550903018550077,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "nv_context_relevance": {
+        "mean": 1.0,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "summary_score": {
+        "mean": 0.4747833793458921,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "llm_model": "qwen4-35b",
+    "embedding_model": "embeddinggemma-2"
+  },
+  "sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv": {
+    "selected_rows": 10,
+    "successful_rows": 10,
+    "metrics": {
+      "answer_relevancy": {
+        "mean": 0.8461290946137208,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "faithfulness": {
+        "mean": 0.9583333333333334,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "nv_context_relevance": {
+        "mean": 1.0,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "summary_score": {
+        "mean": 0.535077721186027,
+        "successful": 10,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    "llm_model": "qwen4-35b",
+    "embedding_model": "embeddinggemma-2"
+  }
+}

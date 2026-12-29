@@ -1,0 +1,6 @@
+﻿Evaluator,Data,type,Faithfulness,Context Relevance,Summarization Score,Geval_Sum(%),Rouge 1,Rouge 2,Rouge L,Rouge Mean,Ragas Runtime Total(Detik),Geval Sum Runtime(detik)
+qwen4-35b,indosum_by_model_gemma3_(1b),ekstraktif,0.8636,1.0,0.4843,40.0,0.4662,0.2596,0.3626,0.3628,754.75,828.202
+qwen4-35b,indosum_by_model_qwen3_(1_7b),ekstraktif,0.8398,1.0,0.5538,60.0,0.3934,0.2021,0.2829,0.2928,781.374,719.561
+qwen4-35b,liputan6_by_model_gemma3_(1b),abstraktif,0.8551,1.0,0.4748,40.0,0.246,0.0993,0.1939,0.1797,747.922,893.719
+qwen4-35b,liputan6_by_model_qwen3_(1_7b),abstraktif,0.9583,1.0,0.5351,40.0,0.2693,0.1176,0.2207,0.2025,726.202,921.578
+gemma4-31b,indosum_by_model_gemma3_(1b),ekstraktif,0.8783,1.0,0.5214,0.0,0.4706,0.2629,0.3692,0.3676,3476.186,168.484

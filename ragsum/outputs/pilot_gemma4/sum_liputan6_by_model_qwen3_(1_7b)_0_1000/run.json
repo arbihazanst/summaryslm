@@ -1,0 +1,33 @@
+{
+  "fingerprint": "8511e66117958f2fb468dca41d8388ee06040d22038d80005caffe7a75cf4342",
+  "config": {
+    "protocol": "notebook_mapping_v1",
+    "ragas_version": "0.4.3",
+    "llm_base_url": "http://127.0.0.1:11445/v1",
+    "llm_model": "gemma4-31b",
+    "embedding_base_url": "https://llms.si-lab.org/api",
+    "embedding_model": "google/embeddinggemma-2",
+    "timeout": 300,
+    "max_tokens": 4096,
+    "workers": 2,
+    "temperature": 0,
+    "answer_relevancy_strictness": 3,
+    "summary_length_penalty": true,
+    "summary_coeff": 0.5,
+    "context_relevance_temperature": 0.1,
+    "judge_request_extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "dependencies": {
+      "langchain-openai": "0.1.25",
+      "langchain-core": "0.2.43",
+      "openai": "1.109.1"
+    }
+  },
+  "input_sha256": "06530793945a723314b3f4582bec79a654d3f43b4b938921a0351d75ae1ec75b",
+  "input_path": "D:\\Tugas-Tugas\\TENSAI\\Experiment\\generatesummary\\sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv",
+  "total_rows": 1009,
+  "code_sha256": "7a0d2bd0de55ef4636f3f825b7edd3de6bc7159ac7985a552a39329d72c3458f"
+}

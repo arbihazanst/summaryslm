@@ -1,0 +1,10 @@
+{
+  "llm_model": "qwen4-35b",
+  "embedding_model": null,
+  "base_url": "https://llms.deeptalk.id/v1",
+  "threshold": 0.5,
+  "max_tokens": 10240,
+  "temperature": 0,
+  "deepeval_version": "4.3.7",
+  "input_sha256": "ce8d2267f459d0f1b621f36afc9c831b6ff33e9d4e879c02510c37501f85cce6"
+}

@@ -1,0 +1,4 @@
+{"row_index": 0, "metric": "answer_relevancy", "score": 0.76877656431461, "status": "ok", "error": "", "seconds": 8.094, "finished_at": "2026-12-08T07:45:46.447491+00:00"}
+{"row_index": 0, "metric": "faithfulness", "score": 0.8571428571428571, "status": "ok", "error": "", "seconds": 28.343, "finished_at": "2026-12-08T07:46:14.859958+00:00"}
+{"row_index": 0, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 3.5, "finished_at": "2026-12-08T07:46:18.480040+00:00"}
+{"row_index": 0, "metric": "summary_score", "score": 0.5792386609071526, "status": "ok", "error": "", "seconds": 15.812, "finished_at": "2026-12-08T07:46:34.356518+00:00"}

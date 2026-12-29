@@ -1,0 +1,14 @@
+{
+  "selected_rows": 10,
+  "successful_rows": 10,
+  "metrics": {
+    "geval_sum": {
+      "mean": 0.48,
+      "successful": 10,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "llm_model": "qwen4-35b",
+  "embedding_model": null
+}

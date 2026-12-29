@@ -1,0 +1,27 @@
+{
+  "fingerprint": "c20a7bb6a02f78f15d4a3f2d49f97f183eed222d5632af382d948cee6015f76f",
+  "config": {
+    "protocol": "notebook_mapping_v1",
+    "ragas_version": "0.4.3",
+    "base_url": "https://llms.deeptalk.id/v1",
+    "llm_model": "gemma4-31b",
+    "embedding_model": "embeddinggemma-2",
+    "timeout": 900,
+    "max_tokens": 10240,
+    "workers": 2,
+    "temperature": 0,
+    "answer_relevancy_strictness": 3,
+    "summary_length_penalty": true,
+    "summary_coeff": 0.5,
+    "context_relevance_temperature": 0.1,
+    "dependencies": {
+      "langchain-openai": "0.1.25",
+      "langchain-core": "0.2.43",
+      "openai": "1.109.1"
+    }
+  },
+  "input_sha256": "420e0a53a897ca30a31ffd6b6ba21b62bc55d71c43dd8c3d32a80cdf140bfa34",
+  "input_path": "D:\\Tugas-Tugas\\TENSAI\\Experiment\\generatesummary\\sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv",
+  "total_rows": 1009,
+  "code_sha256": "fbf613dfbaf268c311a0c16d0840fd9b97ee90d594f3ceaf6eb735cb58f6530b"
+}

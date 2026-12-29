@@ -115,6 +115,12 @@ Hasil G-Eval ada di `outputs/geval_<judge>/`. `recap.py` membaca RAGAS dari `out
 - Runtime = jumlah durasi per baris/metrik, bukan wall time; dengan 2 worker wall time lebih singkat.
 - ROUGE diambil dari CSV input, tidak dihitung ulang.
 
+## Visualisasi
+
+`python ragsum/visualize.py` menggambar hasil tanpa thinking (`outputs/<judge>_nothink/`) ke
+`ragsum/visualization/`: empat PNG dan `ringkasan.csv`, tanpa API. Hanya baris yang berhasil di kedua
+judge yang dihitung. Skor GPT-4.1 diambil dari CSV input; answer relevancy-nya tidak tersedia.
+
 ## Protokol metrik
 
 RAGAS 0.4.3 dan API metrik legacy dipin agar pemetaan notebook `Ragas_Sum_GPT_Report.ipynb`
