@@ -125,10 +125,8 @@ ragsum/.venv/bin/python ragsum/summarize.py --model gemma4 --limit 3   # pilot, 
 ragsum/.venv/bin/python ragsum/summarize.py --model gemma4             # semua; perintah sama untuk resume
 ragsum/.venv/bin/python ragsum/summarize.py --model qwen4
 
-# Nilai semua ringkasan baru: GPT-OSS untuk semua, Qwen4 dan Gemma4 saling menilai
+# Nilai semua ringkasan baru; GPT-OSS satu-satunya judge
 ragsum/.venv/bin/python ragsum/evaluate_gptoss.py ragsum/summaries/{sum_liputan6_*_abstraktif,sum_indosum_*_ekstraktif}.csv --retry-errors
-ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/{sum_liputan6_*gemma4*_abstraktif,sum_indosum_*gemma4*_ekstraktif}.csv --judge qwen4 --retry-errors
-ragsum/.venv/bin/python ragsum/evaluate_nothink.py ragsum/summaries/{sum_liputan6_*qwen4*_abstraktif,sum_indosum_*qwen4*_ekstraktif}.csv --judge gemma4 --retry-errors
 ragsum/.venv/bin/python ragsum/compare_judges.py
 ```
 
