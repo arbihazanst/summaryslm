@@ -1,0 +1,18 @@
+{
+  "summarizer_model": "gemma4-31b",
+  "base_url": "https://llms.deeptalk.id/v1",
+  "prompt_style": "ekstraktif",
+  "prompt": "\nRingkaslah teks berikut secara ekstraktif dengan hasil ringkasan dalam bahasa yang sama dengan teks aslinya, jangan diterjemahkan ke bahasa lain.\nSertakan hanya informasi yang secara eksplisit disebutkan dalam teks, tanpa melakukan parafrase.\nGunakan kata-kata yang tepat dari teks, tanpa menambahkan sinonim, opini, atau interpretasi.\nPilih poin-poin yang paling penting dan gabungkan menjadi satu ringkasan yang jelas dan singkat dalam bentuk paragraf dengan maksimal 80 kata dan minimal 40 kata.\nJangan sertakan penjelasan, teks tambahan, atau format apapun.\n\nTeks:\n{ARTICLE_TEXT}\n",
+  "system_prompt": "Anda adalah sistem peringkas teks berbahasa Indonesia. Keluarkan hanya teks ringkasan final.",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "request_extra": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "source_file": "sum_liputan6_by_model_gemma3_(1b)_all_data_treshold_0.5.xlsx",
+  "source_sha256": "f03ed4cdd6444794ec55278ed5fcd94fc5bfbcdaf5b974a0ec4083d164f0706d",
+  "total_rows": 1009,
+  "openai_version": "1.109.1"
+}

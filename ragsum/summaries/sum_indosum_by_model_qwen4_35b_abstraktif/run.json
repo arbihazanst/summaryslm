@@ -1,0 +1,18 @@
+{
+  "summarizer_model": "qwen4-35b",
+  "base_url": "https://llms.deeptalk.id/v1",
+  "prompt_style": "abstraktif",
+  "prompt": "\nRingkaslah teks berikut dengan hasil ringkasan dalam bahasa yang sama dengan teks aslinya, jangan diterjemahkan ke bahasa lain.\nBerikan ringkasan yang singkat dan jelas mengenai ide-ide utama.\nTeks boleh diparafrasekan, tetapi hindari menambahkan informasi yang tidak secara eksplisit disebutkan dalam teks asli.\nJangan tambahkan opini atau interpretasi baru.\nBuat dalam bentuk paragraf dengan maksimal 80 kata dan minimal 40 kata.\nTidak perlu penjelasan, teks tambahan, atau pemformatan.\n\nTeks:\n{ARTICLE_TEXT}\n",
+  "system_prompt": "Anda adalah sistem peringkas teks berbahasa Indonesia. Keluarkan hanya teks ringkasan final.",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "request_extra": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "source_file": "sum_indosum_by_model_gemma3_(1b)_0_1000.xlsx",
+  "source_sha256": "fffbcc1158c1be83e34e9447624e2b01b12ce3e5625a137fe0ba7faf11b4269a",
+  "total_rows": 1009,
+  "openai_version": "1.109.1"
+}

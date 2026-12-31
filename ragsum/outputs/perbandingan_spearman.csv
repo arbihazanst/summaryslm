@@ -1,0 +1,25 @@
+﻿data,judge_a,judge_b,spearman_faithfulness,spearman_summary_score,spearman_answer_relevancy
+indosum_by_model_gemma3_(1b)_0_1000,gptoss_low,qwen4_nothink,0.5204,0.5194,0.5313
+indosum_by_model_gemma3_(1b)_0_1000,gptoss_low,gemma4_nothink,0.57,0.4578,0.5377
+indosum_by_model_gemma3_(1b)_0_1000,gptoss_low,gpt4.1 (lama),0.5411,0.5396,
+indosum_by_model_gemma3_(1b)_0_1000,qwen4_nothink,gemma4_nothink,0.6479,0.4685,0.683
+indosum_by_model_gemma3_(1b)_0_1000,qwen4_nothink,gpt4.1 (lama),0.6115,0.5943,
+indosum_by_model_gemma3_(1b)_0_1000,gemma4_nothink,gpt4.1 (lama),0.65,0.5949,
+indosum_by_model_qwen3_(1_7b)_0_1000,gptoss_low,qwen4_nothink,0.6279,0.5269,0.5667
+indosum_by_model_qwen3_(1_7b)_0_1000,gptoss_low,gemma4_nothink,0.6466,0.4674,0.5853
+indosum_by_model_qwen3_(1_7b)_0_1000,gptoss_low,gpt4.1 (lama),0.6724,0.5273,
+indosum_by_model_qwen3_(1_7b)_0_1000,qwen4_nothink,gemma4_nothink,0.6728,0.4893,0.633
+indosum_by_model_qwen3_(1_7b)_0_1000,qwen4_nothink,gpt4.1 (lama),0.7056,0.6057,
+indosum_by_model_qwen3_(1_7b)_0_1000,gemma4_nothink,gpt4.1 (lama),0.7031,0.57,
+liputan6_by_model_gemma3_(1b)_0_1000,gptoss_low,qwen4_nothink,0.4231,0.5334,0.5383
+liputan6_by_model_gemma3_(1b)_0_1000,gptoss_low,gemma4_nothink,0.5296,0.4571,0.573
+liputan6_by_model_gemma3_(1b)_0_1000,gptoss_low,gpt4.1 (lama),0.5464,0.4662,
+liputan6_by_model_gemma3_(1b)_0_1000,qwen4_nothink,gemma4_nothink,0.5741,0.4868,0.6853
+liputan6_by_model_gemma3_(1b)_0_1000,qwen4_nothink,gpt4.1 (lama),0.6098,0.5094,
+liputan6_by_model_gemma3_(1b)_0_1000,gemma4_nothink,gpt4.1 (lama),0.6724,0.4575,
+liputan6_by_model_qwen3_(1_7b)_0_1000,gptoss_low,qwen4_nothink,0.4887,0.4712,0.5478
+liputan6_by_model_qwen3_(1_7b)_0_1000,gptoss_low,gemma4_nothink,0.5456,0.4243,0.6115
+liputan6_by_model_qwen3_(1_7b)_0_1000,gptoss_low,gpt4.1 (lama),0.4652,0.5277,
+liputan6_by_model_qwen3_(1_7b)_0_1000,qwen4_nothink,gemma4_nothink,0.5095,0.4359,0.6564
+liputan6_by_model_qwen3_(1_7b)_0_1000,qwen4_nothink,gpt4.1 (lama),0.5191,0.5953,
+liputan6_by_model_qwen3_(1_7b)_0_1000,gemma4_nothink,gpt4.1 (lama),0.6455,0.4247,

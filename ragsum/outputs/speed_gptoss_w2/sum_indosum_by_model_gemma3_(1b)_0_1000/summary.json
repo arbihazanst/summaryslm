@@ -1,0 +1,32 @@
+{
+  "selected_rows": 3,
+  "successful_rows": 3,
+  "metrics": {
+    "answer_relevancy": {
+      "mean": 0.8260616831388354,
+      "successful": 3,
+      "failed": 0,
+      "pending": 0
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "successful": 3,
+      "failed": 0,
+      "pending": 0
+    },
+    "nv_context_relevance": {
+      "mean": 1.0,
+      "successful": 3,
+      "failed": 0,
+      "pending": 0
+    },
+    "summary_score": {
+      "mean": 0.5529190235972001,
+      "successful": 3,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "llm_model": "gpt-oss-120b-exl3",
+  "embedding_model": "embeddinggemma-2"
+}

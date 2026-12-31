@@ -1,0 +1,33 @@
+INPUT sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..1008
+INPUT sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..1008
+INPUT sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..1008
+INPUT sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris, evaluasi 0..1008
+API: http://127.0.0.1:4546/v1
+PREFLIGHT OK: gpt-oss-120b-exl3; embeddinggemma-2 (768 dimensi)
+API: http://127.0.0.1:4546/v1
+sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris dipilih, 1008 sudah tersimpan
+ERROR sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv row=203 faithfulness: ValueError: RAGAS menghasilkan NaN/non-finite; skor tidak diganti nol
+WAKTU 02:20:31: 1 baris di run ini, 8 detik per baris; 1.200 baris = 2.7 jam
+PROGRESS sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009/1009 (row=203)
+sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris dipilih, 1007 sudah tersimpan
+WAKTU 02:21:06: 2 baris di run ini, 22 detik per baris; 1.200 baris = 7.2 jam
+PROGRESS sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1008/1009 (row=949)
+WAKTU 02:21:14: 3 baris di run ini, 17 detik per baris; 1.200 baris = 5.7 jam
+PROGRESS sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009/1009 (row=562)
+sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009 baris dipilih, 1005 sudah tersimpan
+ERROR sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv row=14 faithfulness: ValueError: RAGAS menghasilkan NaN/non-finite; skor tidak diganti nol
+WAKTU 02:21:21: 4 baris di run ini, 15 detik per baris; 1.200 baris = 4.8 jam
+PROGRESS sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1006/1009 (row=14)
+ERROR sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv row=244 faithfulness: ValueError: RAGAS menghasilkan NaN/non-finite; skor tidak diganti nol
+WAKTU 02:21:21: 5 baris di run ini, 12 detik per baris; 1.200 baris = 3.9 jam
+PROGRESS sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1007/1009 (row=244)
+WAKTU 02:21:49: 6 baris di run ini, 14 detik per baris; 1.200 baris = 4.8 jam
+PROGRESS sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1008/1009 (row=633)
+WAKTU 02:21:52: 7 baris di run ini, 13 detik per baris; 1.200 baris = 4.2 jam
+PROGRESS sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv: 1009/1009 (row=816)
+sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009 baris dipilih, 1008 sudah tersimpan
+WAKTU 02:22:12: 8 baris di run ini, 14 detik per baris; 1.200 baris = 4.6 jam
+PROGRESS sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv: 1009/1009 (row=908)
+SELESAI: 4036 baris, 3 belum berhasil penuh
+REASONING: ada di 16/16 jawaban, rata-rata 902 karakter; bocor ke jawaban: 0
+KECEPATAN: 10.9 detik dan 406 token per jawaban; 59 token per detik total; rata-rata 1.6 permintaan bersamaan

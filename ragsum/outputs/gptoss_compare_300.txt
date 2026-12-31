@@ -1,0 +1,44 @@
+                                 data          judge  baris_sama  baris_gagal  answer_relevancy  faithfulness  nv_context_relevance  summary_score  ragsum_f1  detik_per_baris
+  indosum_by_model_gemma3_(1b)_0_1000     gptoss_low         299          1.0             0.821         0.854                 0.985          0.528      0.915           56.628
+  indosum_by_model_gemma3_(1b)_0_1000  qwen4_nothink         299          0.0             0.830         0.822                 0.998          0.498      0.902           47.413
+  indosum_by_model_gemma3_(1b)_0_1000 gemma4_nothink         299          0.0             0.843         0.855                 0.992          0.527      0.918           86.441
+  indosum_by_model_gemma3_(1b)_0_1000  gpt4.1 (lama)         296          NaN               NaN         0.852                 0.985          0.538      0.914              NaN
+ indosum_by_model_qwen3_(1_7b)_0_1000     gptoss_low         300          0.0             0.829         0.883                 0.995          0.582      0.936           54.825
+ indosum_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink         300          0.0             0.842         0.845                 0.997          0.551      0.915           47.420
+ indosum_by_model_qwen3_(1_7b)_0_1000 gemma4_nothink         300          0.0             0.841         0.872                 0.998          0.587      0.931           84.813
+ indosum_by_model_qwen3_(1_7b)_0_1000  gpt4.1 (lama)         299          NaN               NaN         0.876                 1.000          0.592      0.934              NaN
+ liputan6_by_model_gemma3_(1b)_0_1000     gptoss_low         298          2.0             0.831         0.860                 0.997          0.483      0.924           53.987
+ liputan6_by_model_gemma3_(1b)_0_1000  qwen4_nothink         298          0.0             0.843         0.788                 1.000          0.453      0.881           36.209
+ liputan6_by_model_gemma3_(1b)_0_1000 gemma4_nothink         298          0.0             0.845         0.838                 1.000          0.502      0.912           75.633
+ liputan6_by_model_gemma3_(1b)_0_1000  gpt4.1 (lama)         294          NaN               NaN         0.823                 0.994          0.486      0.900              NaN
+liputan6_by_model_qwen3_(1_7b)_0_1000     gptoss_low         300          0.0             0.833         0.901                 0.999          0.524      0.947           51.332
+liputan6_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink         300          0.0             0.843         0.836                 0.998          0.501      0.910           29.885
+liputan6_by_model_qwen3_(1_7b)_0_1000 gemma4_nothink         300          0.0             0.849         0.880                 1.000          0.551      0.936           70.505
+liputan6_by_model_qwen3_(1_7b)_0_1000  gpt4.1 (lama)         296          NaN               NaN         0.894                 0.997          0.530      0.942              NaN
+Tersimpan: /home/rinaldi/experiments/summaryslm/ragsum/outputs/perbandingan_judge.csv
+                                 data        judge_a        judge_b  spearman_faithfulness  spearman_summary_score  spearman_answer_relevancy
+  indosum_by_model_gemma3_(1b)_0_1000     gptoss_low  qwen4_nothink                  0.520                   0.519                      0.531
+  indosum_by_model_gemma3_(1b)_0_1000     gptoss_low gemma4_nothink                  0.570                   0.458                      0.538
+  indosum_by_model_gemma3_(1b)_0_1000     gptoss_low  gpt4.1 (lama)                  0.541                   0.540                        NaN
+  indosum_by_model_gemma3_(1b)_0_1000  qwen4_nothink gemma4_nothink                  0.648                   0.469                      0.683
+  indosum_by_model_gemma3_(1b)_0_1000  qwen4_nothink  gpt4.1 (lama)                  0.612                   0.594                        NaN
+  indosum_by_model_gemma3_(1b)_0_1000 gemma4_nothink  gpt4.1 (lama)                  0.650                   0.595                        NaN
+ indosum_by_model_qwen3_(1_7b)_0_1000     gptoss_low  qwen4_nothink                  0.628                   0.527                      0.567
+ indosum_by_model_qwen3_(1_7b)_0_1000     gptoss_low gemma4_nothink                  0.647                   0.467                      0.585
+ indosum_by_model_qwen3_(1_7b)_0_1000     gptoss_low  gpt4.1 (lama)                  0.672                   0.527                        NaN
+ indosum_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink gemma4_nothink                  0.673                   0.489                      0.633
+ indosum_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink  gpt4.1 (lama)                  0.706                   0.606                        NaN
+ indosum_by_model_qwen3_(1_7b)_0_1000 gemma4_nothink  gpt4.1 (lama)                  0.703                   0.570                        NaN
+ liputan6_by_model_gemma3_(1b)_0_1000     gptoss_low  qwen4_nothink                  0.423                   0.533                      0.538
+ liputan6_by_model_gemma3_(1b)_0_1000     gptoss_low gemma4_nothink                  0.530                   0.457                      0.573
+ liputan6_by_model_gemma3_(1b)_0_1000     gptoss_low  gpt4.1 (lama)                  0.546                   0.466                        NaN
+ liputan6_by_model_gemma3_(1b)_0_1000  qwen4_nothink gemma4_nothink                  0.574                   0.487                      0.685
+ liputan6_by_model_gemma3_(1b)_0_1000  qwen4_nothink  gpt4.1 (lama)                  0.610                   0.509                        NaN
+ liputan6_by_model_gemma3_(1b)_0_1000 gemma4_nothink  gpt4.1 (lama)                  0.672                   0.458                        NaN
+liputan6_by_model_qwen3_(1_7b)_0_1000     gptoss_low  qwen4_nothink                  0.489                   0.471                      0.548
+liputan6_by_model_qwen3_(1_7b)_0_1000     gptoss_low gemma4_nothink                  0.546                   0.424                      0.611
+liputan6_by_model_qwen3_(1_7b)_0_1000     gptoss_low  gpt4.1 (lama)                  0.465                   0.528                        NaN
+liputan6_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink gemma4_nothink                  0.510                   0.436                      0.656
+liputan6_by_model_qwen3_(1_7b)_0_1000  qwen4_nothink  gpt4.1 (lama)                  0.519                   0.595                        NaN
+liputan6_by_model_qwen3_(1_7b)_0_1000 gemma4_nothink  gpt4.1 (lama)                  0.645                   0.425                        NaN
+Tersimpan: /home/rinaldi/experiments/summaryslm/ragsum/outputs/perbandingan_spearman.csv

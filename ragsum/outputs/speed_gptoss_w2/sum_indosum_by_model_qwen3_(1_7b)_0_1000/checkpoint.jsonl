@@ -1,0 +1,12 @@
+{"row_index": 0, "metric": "answer_relevancy", "score": 0.8143838944590058, "status": "ok", "error": "", "seconds": 6.244, "finished_at": "2026-12-29T16:20:29.822450+00:00"}
+{"row_index": 1, "metric": "answer_relevancy", "score": 0.8986544295577575, "status": "ok", "error": "", "seconds": 8.684, "finished_at": "2026-12-29T16:20:32.262776+00:00"}
+{"row_index": 0, "metric": "faithfulness", "score": 0.875, "status": "ok", "error": "", "seconds": 20.955, "finished_at": "2026-12-29T16:20:50.780081+00:00"}
+{"row_index": 0, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 4.052, "finished_at": "2026-12-29T16:20:54.834394+00:00"}
+{"row_index": 1, "metric": "faithfulness", "score": 0.8571428571428571, "status": "ok", "error": "", "seconds": 24.424, "finished_at": "2026-12-29T16:20:56.688766+00:00"}
+{"row_index": 1, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 3.227, "finished_at": "2026-12-29T16:20:59.920074+00:00"}
+{"row_index": 1, "metric": "summary_score", "score": 0.5613069016152855, "status": "ok", "error": "", "seconds": 16.825, "finished_at": "2026-12-29T16:21:16.749086+00:00"}
+{"row_index": 0, "metric": "summary_score", "score": 0.5510924697620015, "status": "ok", "error": "", "seconds": 25.963, "finished_at": "2026-12-29T16:21:20.800566+00:00"}
+{"row_index": 2, "metric": "answer_relevancy", "score": 0.7853130958319495, "status": "ok", "error": "", "seconds": 6.893, "finished_at": "2026-12-29T16:21:23.645508+00:00"}
+{"row_index": 2, "metric": "faithfulness", "score": 0.8888888888888888, "status": "ok", "error": "", "seconds": 12.486, "finished_at": "2026-12-29T16:21:36.134257+00:00"}
+{"row_index": 2, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 2.775, "finished_at": "2026-12-29T16:21:38.913153+00:00"}
+{"row_index": 2, "metric": "summary_score", "score": 0.5263203879253908, "status": "ok", "error": "", "seconds": 14.486, "finished_at": "2026-12-29T16:21:53.403542+00:00"}

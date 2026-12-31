@@ -1,0 +1,40 @@
+{
+  "fingerprint": "f6e0f4cd63a5f8c474520ce65fd6af80a8bb4c6c513cc03b0f982aec7268ccf5",
+  "config": {
+    "protocol": "notebook_mapping_v1",
+    "ragas_version": "0.4.3",
+    "base_url": "https://llms.deeptalk.id/v1",
+    "llm_model": "gpt-oss-120b-exl3",
+    "embedding_model": "embeddinggemma-2",
+    "timeout": 900,
+    "max_tokens": 10240,
+    "workers": 2,
+    "temperature": 0,
+    "answer_relevancy_strictness": 3,
+    "summary_length_penalty": true,
+    "summary_coeff": 0.5,
+    "context_relevance_temperature": 0.1,
+    "dependencies": {
+      "langchain-openai": "0.1.25",
+      "langchain-core": "0.2.43",
+      "openai": "1.109.1"
+    },
+    "judge_setup": {
+      "quantization": "EXL3 2.6bpw-opt-h16",
+      "context_length": 32768,
+      "backend": "ExLlamaV3 1.7.6",
+      "api_server": "TabbyAPI",
+      "gateway": "LiteLLM 1.113.5",
+      "gpu": "RTX A6000"
+    },
+    "judge_request_extra": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    }
+  },
+  "input_sha256": "097de6e4f002e3a7887ce1340a066c3ddf67a6e1c32cb8183a468f78dc178e7f",
+  "input_path": "/home/rinaldi/experiments/summaryslm/ragsum/summaries/sum_liputan6_by_model_gemma4_31b_abstraktif.csv",
+  "total_rows": 1009,
+  "code_sha256": "b2630914dfe9957e6f941e3a7b45385d8f0a3e069450bbb6a4a082af7724a712"
+}
