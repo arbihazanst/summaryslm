@@ -6,3 +6,22 @@ __pycache__/
 venv/
 .env
 "@ | Out-File -Encoding utf8 .gitignore
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+
+# Local environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw execution logs
+*.log
