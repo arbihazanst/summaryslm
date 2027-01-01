@@ -1,28 +1,28 @@
 {
-  "sum_indosum_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv": {
+  "sum_liputan6_by_model_gemma4_31b_abstraktif.csv": {
     "selected_rows": 1009,
     "successful_rows": 1008,
     "metrics": {
       "answer_relevancy": {
-        "mean": 0.822781856696583,
+        "mean": 0.8361473363206976,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.8542565364202165,
+        "mean": 0.9471684551669669,
         "successful": 1008,
         "failed": 1,
         "pending": 0
       },
       "nv_context_relevance": {
-        "mean": 0.9881070366699702,
+        "mean": 0.9985133795837463,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "summary_score": {
-        "mean": 0.5301364653662299,
+        "mean": 0.5056681562162276,
         "successful": 1009,
         "failed": 0,
         "pending": 0
@@ -31,62 +31,30 @@
     "llm_model": "gpt-oss-120b-exl3",
     "embedding_model": "embeddinggemma-2"
   },
-  "sum_indosum_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv": {
-    "selected_rows": 1009,
-    "successful_rows": 1009,
-    "metrics": {
-      "answer_relevancy": {
-        "mean": 0.8291221510489699,
-        "successful": 1009,
-        "failed": 0,
-        "pending": 0
-      },
-      "faithfulness": {
-        "mean": 0.8953688675523128,
-        "successful": 1009,
-        "failed": 0,
-        "pending": 0
-      },
-      "nv_context_relevance": {
-        "mean": 0.9965312190287413,
-        "successful": 1009,
-        "failed": 0,
-        "pending": 0
-      },
-      "summary_score": {
-        "mean": 0.5794732223936727,
-        "successful": 1009,
-        "failed": 0,
-        "pending": 0
-      }
-    },
-    "llm_model": "gpt-oss-120b-exl3",
-    "embedding_model": "embeddinggemma-2"
-  },
-  "sum_liputan6_by_model_gemma3_(1b)_0_1000_ragas(gpt4.1).csv": {
+  "sum_liputan6_by_model_qwen4_35b_abstraktif.csv": {
     "selected_rows": 1009,
     "successful_rows": 1007,
     "metrics": {
       "answer_relevancy": {
-        "mean": 0.8312271992004394,
+        "mean": 0.8341395128034776,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.8658237820496287,
+        "mean": 0.9659714813812605,
         "successful": 1007,
         "failed": 2,
         "pending": 0
       },
       "nv_context_relevance": {
-        "mean": 0.9940535183349851,
+        "mean": 0.9985133795837463,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "summary_score": {
-        "mean": 0.4857523550490259,
+        "mean": 0.5386444120617443,
         "successful": 1009,
         "failed": 0,
         "pending": 0
@@ -95,32 +63,64 @@
     "llm_model": "gpt-oss-120b-exl3",
     "embedding_model": "embeddinggemma-2"
   },
-  "sum_liputan6_by_model_qwen3_(1_7b)_0_1000_ragas(gpt4.1).csv": {
+  "sum_indosum_by_model_gemma4_31b_ekstraktif.csv": {
     "selected_rows": 1009,
-    "successful_rows": 1009,
+    "successful_rows": 1007,
     "metrics": {
       "answer_relevancy": {
-        "mean": 0.8345430491000748,
+        "mean": 0.8303856449537358,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.9024998305845678,
-        "successful": 1009,
-        "failed": 0,
+        "mean": 0.9881721417719431,
+        "successful": 1007,
+        "failed": 2,
         "pending": 0
       },
       "nv_context_relevance": {
-        "mean": 0.9995044598612488,
+        "mean": 0.9851337958374629,
         "successful": 1009,
         "failed": 0,
         "pending": 0
       },
       "summary_score": {
-        "mean": 0.5239129686207562,
+        "mean": 0.5613844783559787,
         "successful": 1009,
         "failed": 0,
+        "pending": 0
+      }
+    },
+    "llm_model": "gpt-oss-120b-exl3",
+    "embedding_model": "embeddinggemma-2"
+  },
+  "sum_indosum_by_model_qwen4_35b_ekstraktif.csv": {
+    "selected_rows": 1009,
+    "successful_rows": 1005,
+    "metrics": {
+      "answer_relevancy": {
+        "mean": 0.8287313221527585,
+        "successful": 1009,
+        "failed": 0,
+        "pending": 0
+      },
+      "faithfulness": {
+        "mean": 0.9866135407269039,
+        "successful": 1006,
+        "failed": 3,
+        "pending": 0
+      },
+      "nv_context_relevance": {
+        "mean": 0.9925668979187314,
+        "successful": 1009,
+        "failed": 0,
+        "pending": 0
+      },
+      "summary_score": {
+        "mean": 0.583897399591443,
+        "successful": 1008,
+        "failed": 1,
         "pending": 0
       }
     },

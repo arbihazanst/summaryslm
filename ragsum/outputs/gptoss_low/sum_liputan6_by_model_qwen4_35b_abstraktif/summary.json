@@ -1,30 +1,30 @@
 {
   "selected_rows": 1009,
-  "successful_rows": 552,
+  "successful_rows": 1007,
   "metrics": {
     "answer_relevancy": {
-      "mean": 0.832230755478675,
-      "successful": 555,
+      "mean": 0.8341395128034776,
+      "successful": 1009,
       "failed": 0,
-      "pending": 454
+      "pending": 0
     },
     "faithfulness": {
-      "mean": 0.966652560820735,
-      "successful": 553,
+      "mean": 0.9659714813812605,
+      "successful": 1007,
       "failed": 2,
-      "pending": 454
+      "pending": 0
     },
     "nv_context_relevance": {
-      "mean": 0.9995495495495496,
-      "successful": 555,
+      "mean": 0.9985133795837463,
+      "successful": 1009,
       "failed": 0,
-      "pending": 454
+      "pending": 0
     },
     "summary_score": {
-      "mean": 0.5390580596911716,
-      "successful": 554,
+      "mean": 0.5386444120617443,
+      "successful": 1009,
       "failed": 0,
-      "pending": 455
+      "pending": 0
     }
   },
   "llm_model": "gpt-oss-120b-exl3",
