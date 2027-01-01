@@ -1,7 +1,7 @@
 {
   "sum_liputan6_by_model_gemma4_31b_abstraktif.csv": {
     "selected_rows": 1009,
-    "successful_rows": 1008,
+    "successful_rows": 1009,
     "metrics": {
       "answer_relevancy": {
         "mean": 0.8361473363206976,
@@ -10,9 +10,9 @@
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.9471684551669669,
-        "successful": 1008,
-        "failed": 1,
+        "mean": 0.9472208154690809,
+        "successful": 1009,
+        "failed": 0,
         "pending": 0
       },
       "nv_context_relevance": {
@@ -33,7 +33,7 @@
   },
   "sum_liputan6_by_model_qwen4_35b_abstraktif.csv": {
     "selected_rows": 1009,
-    "successful_rows": 1007,
+    "successful_rows": 1009,
     "metrics": {
       "answer_relevancy": {
         "mean": 0.8341395128034776,
@@ -42,9 +42,9 @@
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.9659714813812605,
-        "successful": 1007,
-        "failed": 2,
+        "mean": 0.9660389313686119,
+        "successful": 1009,
+        "failed": 0,
         "pending": 0
       },
       "nv_context_relevance": {
@@ -65,7 +65,7 @@
   },
   "sum_indosum_by_model_gemma4_31b_ekstraktif.csv": {
     "selected_rows": 1009,
-    "successful_rows": 1007,
+    "successful_rows": 1009,
     "metrics": {
       "answer_relevancy": {
         "mean": 0.8303856449537358,
@@ -74,9 +74,9 @@
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.9881721417719431,
-        "successful": 1007,
-        "failed": 2,
+        "mean": 0.9881955864859729,
+        "successful": 1009,
+        "failed": 0,
         "pending": 0
       },
       "nv_context_relevance": {
@@ -97,7 +97,7 @@
   },
   "sum_indosum_by_model_qwen4_35b_ekstraktif.csv": {
     "selected_rows": 1009,
-    "successful_rows": 1005,
+    "successful_rows": 1009,
     "metrics": {
       "answer_relevancy": {
         "mean": 0.8287313221527585,
@@ -106,9 +106,9 @@
         "pending": 0
       },
       "faithfulness": {
-        "mean": 0.9866135407269039,
-        "successful": 1006,
-        "failed": 3,
+        "mean": 0.9866533418942174,
+        "successful": 1009,
+        "failed": 0,
         "pending": 0
       },
       "nv_context_relevance": {
@@ -118,9 +118,9 @@
         "pending": 0
       },
       "summary_score": {
-        "mean": 0.583897399591443,
-        "successful": 1008,
-        "failed": 1,
+        "mean": 0.583807525345777,
+        "successful": 1009,
+        "failed": 0,
         "pending": 0
       }
     },

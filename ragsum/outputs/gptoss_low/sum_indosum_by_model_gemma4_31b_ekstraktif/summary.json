@@ -1,6 +1,6 @@
 {
   "selected_rows": 1009,
-  "successful_rows": 1007,
+  "successful_rows": 1009,
   "metrics": {
     "answer_relevancy": {
       "mean": 0.8303856449537358,
@@ -9,9 +9,9 @@
       "pending": 0
     },
     "faithfulness": {
-      "mean": 0.9881721417719431,
-      "successful": 1007,
-      "failed": 2,
+      "mean": 0.9881955864859729,
+      "successful": 1009,
+      "failed": 0,
       "pending": 0
     },
     "nv_context_relevance": {

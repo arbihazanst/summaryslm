@@ -4034,3 +4034,7 @@
 {"row_index": 1008, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 3.79, "finished_at": "2027-01-01T05:01:23.522809+00:00"}
 {"row_index": 1007, "metric": "summary_score", "score": 0.5534580498866297, "status": "ok", "error": "", "seconds": 25.457, "finished_at": "2027-01-01T05:01:28.869286+00:00"}
 {"row_index": 1008, "metric": "summary_score", "score": 0.5415094339622692, "status": "ok", "error": "", "seconds": 9.804, "finished_at": "2027-01-01T05:01:33.328804+00:00"}
+{"row_index": 543, "metric": "faithfulness", "score": 1.0, "status": "ok", "error": "", "seconds": 18.774, "finished_at": "2027-01-01T06:53:26.635494+00:00"}
+{"row_index": 453, "metric": "faithfulness", "score": 1.0, "status": "ok", "error": "", "seconds": 19.223, "finished_at": "2027-01-01T06:53:27.084678+00:00"}
+{"row_index": 903, "metric": "faithfulness", "score": 1.0, "status": "ok", "error": "", "seconds": 19.711, "finished_at": "2027-01-01T06:53:46.905331+00:00"}
+{"row_index": 562, "metric": "summary_score", "score": 0.4932142857143016, "status": "ok", "error": "", "seconds": 24.726, "finished_at": "2027-01-01T06:53:51.474101+00:00"}

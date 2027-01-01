@@ -4034,3 +4034,4 @@
 {"row_index": 1008, "metric": "nv_context_relevance", "score": 1.0, "status": "ok", "error": "", "seconds": 5.798, "finished_at": "2026-12-31T08:06:26.312945+00:00"}
 {"row_index": 1007, "metric": "summary_score", "score": 0.4487482614742804, "status": "ok", "error": "", "seconds": 20.904, "finished_at": "2026-12-31T08:06:35.706092+00:00"}
 {"row_index": 1008, "metric": "summary_score", "score": 0.4971228459912691, "status": "ok", "error": "", "seconds": 31.206, "finished_at": "2026-12-31T08:06:57.521422+00:00"}
+{"row_index": 198, "metric": "faithfulness", "score": 1.0, "status": "ok", "error": "", "seconds": 8.607, "finished_at": "2027-01-01T06:52:31.587694+00:00"}

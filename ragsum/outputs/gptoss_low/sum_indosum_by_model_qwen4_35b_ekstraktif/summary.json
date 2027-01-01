@@ -1,6 +1,6 @@
 {
   "selected_rows": 1009,
-  "successful_rows": 1005,
+  "successful_rows": 1009,
   "metrics": {
     "answer_relevancy": {
       "mean": 0.8287313221527585,
@@ -9,9 +9,9 @@
       "pending": 0
     },
     "faithfulness": {
-      "mean": 0.9866135407269039,
-      "successful": 1006,
-      "failed": 3,
+      "mean": 0.9866533418942174,
+      "successful": 1009,
+      "failed": 0,
       "pending": 0
     },
     "nv_context_relevance": {
@@ -21,9 +21,9 @@
       "pending": 0
     },
     "summary_score": {
-      "mean": 0.583897399591443,
-      "successful": 1008,
-      "failed": 1,
+      "mean": 0.583807525345777,
+      "successful": 1009,
+      "failed": 0,
       "pending": 0
     }
   },
