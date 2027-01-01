@@ -12,6 +12,7 @@ import sys
 import time
 
 import evaluate as app
+from self_judge import refuse_self_judging
 
 app.METRICS = ('geval_sum',)  # reuse evaluate.py's checkpoint and export for this one metric
 THRESHOLD = 0.5
@@ -67,6 +68,8 @@ def main():
         parser.error('limit/workers/timeout harus positif')
 
     from dotenv import load_dotenv
+    if not os.getenv('DEEPTALK_API_KEY'):  # an empty export would hide the key in .env
+        os.environ.pop('DEEPTALK_API_KEY', None)
     load_dotenv(app.HERE / '.env', override=False)
     api_key = os.getenv('DEEPTALK_API_KEY')
     if not api_key:
@@ -74,11 +77,12 @@ def main():
     # Must be set before deepeval is imported; the request timeout below replaces its own short one.
     os.environ.update(DEEPEVAL_TELEMETRY_OPT_OUT='YES', DEEPEVAL_DISABLE_DOTENV='1', DEEPEVAL_DISABLE_TIMEOUTS='1')
     from deepeval.models import LocalModel
-    model = LocalModel(model=app.JUDGES[args.judge], base_url=app.BASE_URL, api_key=api_key, temperature=0,
-                       timeout=args.timeout, generation_kwargs={'max_tokens': MAX_TOKENS})
+    model = LocalModel(model=app.JUDGES[args.judge], base_url=os.getenv('DEEPTALK_BASE_URL') or app.BASE_URL,
+                       api_key=api_key, temperature=0, timeout=args.timeout, generation_kwargs={'max_tokens': MAX_TOKENS})
     failed = 0
     for path in args.inputs or app.DEFAULT_INPUTS:
         columns, rows = app.load_rows(path)
+        refuse_self_judging(app.JUDGES[args.judge], path, rows)
         selected = list(range(len(rows)))[:args.limit]
         folder = app.HERE / 'outputs' / f'geval_{args.judge}' / path.stem.replace('_ragas(gpt4.1)', '')
         folder.mkdir(parents=True, exist_ok=True)

@@ -38,6 +38,7 @@ class NoThinkTests(unittest.TestCase):
             # Patching with the current value makes each one restored after main() replaces it.
             with patch.object(app, 'HERE', temp), patch.object(app, 'arguments', app.arguments), \
                     patch.object(app, 'digest', app.digest), \
+                    patch.object(app, 'make_metrics', app.make_metrics), \
                     patch.object(json_parser, 'parse_json_markdown', json_parser.parse_json_markdown), \
                     patch.object(Completions, 'create', Completions.create), \
                     patch.object(AsyncCompletions, 'create', AsyncCompletions.create), \

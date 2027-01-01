@@ -1,6 +1,6 @@
 # Ragsum — evaluasi ringkasan dengan Qwen4 dan Gemma4
 
-Evaluasi ringkasan yang sudah tersedia; script tidak membuat ringkasan baru.
+Evaluasi ringkasan yang sudah tersedia. Ringkasan baru dibuat terpisah dengan `summarize.py`.
 Input wajib `paragraphs` dan `predicted_summary`, CSV UTF-8 atau XLSX (sheet pertama).
 Default memakai empat CSV IndoSum/Liputan6, Gemma3 1B/Qwen3 1.7B di folder induk.
 Setiap CSV aktual berisi 1.009 baris: total 4.036, bukan 4.000. `--limit` berlaku per file.
@@ -14,6 +14,8 @@ Setiap CSV aktual berisi 1.009 baris: total 4.036, bukan 4.000. `--limit` berlak
 | Embedding | - | `embeddinggemma-2` |
 
 Semua lewat DeepTalk API, `https://llms.deeptalk.id/v1`, dengan satu API key. Tidak perlu SSH.
+Di server sendiri, `DEEPTALK_BASE_URL=http://127.0.0.1:4546/v1` di `ragsum/.env` mengganti alamat itu untuk semua script
+kecuali `evaluate.py` langsung. `run.json` tetap mencatat alamat publik, jadi hasil lama bisa dilanjutkan.
 `--judge` wajib. Output default ke `ragsum/outputs/<judge>/`, jadi hasil kedua judge terpisah.
 `evaluate.py` memakai mode thinking bawaan server; `evaluate_nothink.py` mematikannya.
 
@@ -88,6 +90,53 @@ Di AlmaLinux 10 pakai `python3` bawaan (3.12) sebagai pengganti `python3.11`.
 
 Perintah yang sama dipakai untuk resume;
 tutup dulu sesi lama dengan `tmux kill-session -t ragsum_nothink`.
+
+## Judge GPT-OSS 120B
+
+`evaluate_gptoss.py` memakai `gpt-oss-120b-exl3` (EXL3 2.6bpw) di endpoint dan API key yang sama. Opsinya sama dengan
+`evaluate.py`, tanpa `--judge`. Reasoning GPT-OSS tidak bisa dimatikan, hanya diatur: `--reasoning-effort low` (default),
+`medium` atau `high`. Output ke `outputs/gptoss_<effort>/`, timeout default 900 detik per metrik.
+
+```bash
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --check                       # koneksi dan JSON
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --limit 3 --retry-errors      # pilot, 12 baris
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --limit 300 --retry-errors    # artikel yang sama dengan judge lain
+ragsum/.venv/bin/python ragsum/compare_judges.py --limit 300                    # bandingkan, tanpa API
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py --retry-errors                # semua baris, setelah hasil 300 bagus
+```
+
+- `WAKTU` menunjukkan kecepatan per baris, `KECEPATAN` kecepatan server. Satu baris butuh sekitar 10 panggilan model.
+  `--workers` mengubah jumlah baris bersamaan tetapi masuk fingerprint, jadi pilih sebelum run panjang.
+- Baris `REASONING:` di akhir run menunjukkan apakah reasoning dipisah server dari jawaban. Reasoning yang bocor ke
+  jawaban dibuang; tanpa ini context relevance bisa mengambil angka dari reasoning. Tanpa jawaban final = error, bukan skor.
+- Kuantisasi, backend, dan gateway di `run.json` (`judge_setup`) berasal dari pemilik server, tidak diperiksa lewat API.
+  Ubah `JUDGE_SETUP` di script jika server berubah.
+- `compare_judges.py` hanya memakai baris yang berhasil di semua judge. Skor 0 pada GPT-4.1 lama dianggap kosong,
+  karena sering berasal dari panggilan yang gagal. Hasilnya `outputs/perbandingan_judge.csv` dan `perbandingan_spearman.csv`.
+
+## Ringkasan baru dari Qwen4 35B dan Gemma4 31B
+
+`summarize.py` meringkas 1.009 artikel yang sama per dataset: Liputan6 dengan prompt abstraktif dan IndoSum dengan prompt
+ekstraktif, seperti ringkasan yang sudah ada (2 file per model). `--prompt` memilih prompt lain. Prompt diambil dari
+`run_summarization_models.py`; thinking dimatikan, temperature 0.
+
+```bash
+ragsum/.venv/bin/python ragsum/summarize.py --model gemma4 --limit 3   # pilot, 6 ringkasan
+ragsum/.venv/bin/python ragsum/summarize.py --model gemma4             # semua; perintah sama untuk resume
+ragsum/.venv/bin/python ragsum/summarize.py --model qwen4
+
+# Nilai semua ringkasan baru; GPT-OSS satu-satunya judge
+ragsum/.venv/bin/python ragsum/evaluate_gptoss.py ragsum/summaries/{sum_liputan6_*_abstraktif,sum_indosum_*_ekstraktif}.csv --retry-errors
+ragsum/.venv/bin/python ragsum/compare_judges.py
+```
+
+- Hasil di `summaries/<nama>.csv`, dengan setting lengkap di `summaries/<nama>/run.json`. CSV baru ditulis setelah semua
+  artikel berhasil, karena isi CSV masuk fingerprint judge. Ringkasan terpotong atau kosong dicatat sebagai error.
+- `evaluate_nothink.py`, `evaluate_gptoss.py`, dan `geval.py` menolak model yang menilai ringkasannya sendiri, dan
+  `compare_judges.py` melewatinya. **`evaluate.py` tidak memeriksa ini**, karena mengubahnya membuat hasil lama tidak bisa
+  dilanjutkan; jangan pakai langsung untuk file di `summaries/`.
+- Ringkasan yang menyalin utuh satu bagian artikel otomatis mendapat context relevance 0 dari RAGAS. `summarize.py`
+  mencetak jumlahnya; perhatikan terutama pada prompt ekstraktif.
 
 ## G-Eval dan tabel rekap
 
